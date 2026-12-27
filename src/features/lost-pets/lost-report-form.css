@@ -1,26 +1,91 @@
-
-.lost-time-fields { display: grid; gap: .55rem; margin: 0; border: 1px solid #d9a9ad; border-radius: 12px; background: #fff; padding: .9rem; }
-.lost-time-fields legend { padding: 0 .35rem; font-weight: 750; }
+.lost-time-fields { display: grid; gap: .55rem; min-width: 0; }
 .lost-time-fields > p { margin: 0; color: var(--ink-soft); font-size: .84rem; }
-.lost-report-page { padding-top: 1.2rem; }
-.lost-report-page__state { display: flex; align-items: flex-start; gap: .9rem; margin: 1.1rem 0 1.3rem; border: 1px solid #bdd5df; border-radius: 16px; background: #edf5f7; padding: clamp(1rem, 3vw, 1.35rem); }
-.lost-report-page__state--lost { border-color: #dfa9ae; background: var(--danger-soft); color: #77252d; }
-.lost-report-page__state .eyebrow, .lost-report-page__recovery .eyebrow, .lost-report-page__form .eyebrow { margin: 0 0 .3rem; color: var(--blue-deep); font-size: .76rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-.lost-report-page__state--lost .eyebrow { color: #77252d; }
-.lost-report-page__state h1 { margin: 0 0 .35rem; font-size: clamp(1.55rem, 4vw, 2.15rem); }
-.lost-report-page__state p:last-child { margin: 0; color: inherit; }
-.lost-report-page__recovery, .lost-report-page__form { margin: 1rem 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: clamp(1rem, 3vw, 1.4rem); }
-.lost-report-page__recovery { border-color: #bdd5df; background: #f4f9fa; }
-.lost-report-page__recovery h2, .lost-report-page__form h2 { margin: 0 0 .35rem; font-size: clamp(1.3rem, 3vw, 1.65rem); }
-.lost-report-page__recovery p, .lost-report-page__form header > p { margin: 0 0 1rem; color: var(--ink-soft); }
+
+.lost-report-page .lost-report-page__state {
+  margin-bottom: 1.25rem;
+  padding: var(--panel-padding);
+}
+
+.lost-report-page .lost-report-page__state--lost {
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.lost-report-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+}
+
+.lost-report-page__links .button { background: var(--paper); }
+.lost-report-page__links .button:hover { background: var(--action-hover); }
+
+.lost-report-page__recovery, .lost-report-page__form {
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  padding: var(--panel-padding);
+}
+
+.lost-report-page__recovery { scroll-margin-top: 6rem; }
+.lost-report-page__recovery h2, .lost-report-page__form h2 {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+}
+
+.lost-report-page__recovery p, .lost-report-page__form header > p {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+}
+
 .lost-report-page__recovery .recovery-form { max-width: 560px; margin: 0; }
-@media (max-width: 620px) { .lost-report-page__state { gap: .65rem; } }
-.lost-report-editor { margin: 0 0 .65rem; }
-.lost-report-editor > summary { display: flex; width: 100%; list-style: none; }
-.lost-report-editor > summary::-webkit-details-marker { display: none; }
-.lost-report-editor[open] > summary { margin-bottom: 1rem; }
-.lost-report-form { border: 1px solid #d9a9ad; border-radius: 14px; background: #fffafb; padding: 1rem; }
-.lost-public-notice { border-radius: 10px; background: var(--danger-soft); padding: .9rem; color: #79242c; font-size: .87rem; }
-.lost-public-notice p { margin: .25rem 0 .65rem; color: #54282c; }
-.lost-public-notice .consent-check { font-size: .83rem; }
-.lost-page-view-link { margin-bottom: 1.2rem; }
+.lost-report-form { gap: 1.35rem; }
+.lost-public-notice {
+  border: 1px solid var(--status-critical-line);
+  border-radius: var(--radius-action);
+  background: var(--danger-soft);
+  padding: 1rem;
+  color: var(--danger-ink);
+  font-size: .9rem;
+}
+
+.lost-public-notice p { margin: .25rem 0 .75rem; }
+
+.lost-report-details > summary {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-action);
+  background: var(--surface);
+  padding: .75rem 1rem;
+  color: var(--brand-deep);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lost-report-details > summary small { margin-left: .35rem; color: var(--ink-soft); font-weight: 650; }
+.lost-report-details > summary:hover { background: var(--brand-soft); }
+.lost-report-details__fields { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+
+@media (max-width: 620px) {
+  .lost-report-form .button[type="submit"] { width: 100%; }
+}
+
+.lost-report-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.lost-report-page__layout:has(.lost-report-page__tools) { grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr); }
+.lost-report-page__layout .lost-report-page__form,
+.lost-report-page__tools > :first-child { margin-block-start: 0; }
+.lost-report-page__tools { min-width: 0; }
+.lost-report-page__tools .qr-tools__actions { grid-template-columns: minmax(0, 1fr); }
+.lost-report-page .lost-report-page__state--lost { border-radius: var(--radius-card); }
+
+@media (max-width: 900px) {
+  .lost-report-page__layout:has(.lost-report-page__tools) { grid-template-columns: minmax(0, 1fr); }
+}

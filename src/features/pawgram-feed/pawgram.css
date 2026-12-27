@@ -58,3 +58,12 @@
 @media(max-width:620px) { .social-pet-list li { align-items: stretch; flex-direction: column; gap: 1rem; } .social-actions { flex-direction: column; } .social-management-nav button { flex: 1; } }
 
 .social-review .social-preview img { max-height: 280px; object-fit: contain; }
+
+.social-main--workspace { max-width: none; }
+.social-main .social-card:nth-child(n) { background: var(--paper); border-color: var(--line); }
+.social-main .social-section { margin-top: 1rem; padding: var(--panel-padding); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--paper); }
+.social-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; max-width: 42rem; padding: .4rem; border: 1px solid var(--line); border-radius: var(--radius-action); background: var(--surface); }
+.social-steps li { padding: .5rem .65rem; border-radius: .6rem; }
+.social-steps li[aria-current="step"] { background: var(--brand-soft); }
+.social-management-nav { max-width: 42rem; }
+.social-management-nav button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); }

@@ -16,14 +16,7 @@
   color: var(--danger-ink);
 }
 
-.dot {
-  width: .5rem;
-  height: .5rem;
-  flex: 0 0 .5rem;
-  border-radius: 50%;
-  background: var(--status-current-ink);
-}
-
-.lost .dot {
-  background: var(--danger);
+.status .icon {
+  width: 1rem;
+  height: 1rem;
 }

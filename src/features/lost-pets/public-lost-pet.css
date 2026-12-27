@@ -172,3 +172,7 @@
 /* Preserve the natural aspect ratio of every public search photograph. */
 .lost-detail-photo { height: auto; min-height: 0; aspect-ratio: auto; }
 .lost-detail-photo img { display: block; width: 100%; height: auto; object-fit: contain; object-position: center; }
+
+.lost-detail-wrap { width: var(--page-width); }
+.lost-detail-card { border-radius: var(--radius-hero); box-shadow: none; }
+.lost-detail-contact { border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); padding: 1rem; }

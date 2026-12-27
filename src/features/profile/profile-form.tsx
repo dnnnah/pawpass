@@ -27,21 +27,24 @@ export function ProfileForm({ profile, email }: { profile: Profile; email: strin
   const [separateWhatsapp, setSeparateWhatsapp] = useState(Boolean(profile.whatsapp_phone && profile.whatsapp_phone !== profile.rescue_phone));
   return (
     <form action={action} className="form-stack profile-form">
-      <div className="form-heading"><div><p className="section-label">Tu cuenta</p><h2>Contacto de rescate</h2></div><span className="email-badge">{email}</span></div>
-      <p className="form-description">El nombre y los apellidos son privados. El teléfono y WhatsApp aparecen en la ficha QR de tus mascotas, a menos que una tenga un contacto propio.</p>
-      <FormGrid columns={3}>
-        <label className="field"><span>Nombre</span><input name="firstName" autoComplete="given-name" maxLength={80} defaultValue={profile.first_name || ''} required /></label>
-        <label className="field"><span>Primer apellido <em>opcional</em></span><input name="surname1" autoComplete="family-name" maxLength={80} defaultValue={profile.surname1 || ''} /></label>
-        <label className="field"><span>Segundo apellido <em>opcional</em></span><input name="surname2" maxLength={80} defaultValue={profile.surname2 || ''} /></label>
-      </FormGrid>
-      <FormGrid columns={separateWhatsapp ? 2 : 1}>
+      <div className="form-heading"><h2 id="contact-heading">Datos y contacto</h2>{email && <span className="email-badge">{email}</span>}</div>
+      <fieldset className="form-group">
+        <legend>Identidad privada</legend>
+        <FormGrid columns={3}>
+          <label className="field"><span>Nombre</span><input name="firstName" autoComplete="given-name" maxLength={80} defaultValue={profile.first_name || ''} required /></label>
+          <label className="field"><span>Primer apellido <em>opcional</em></span><input name="surname1" autoComplete="family-name" maxLength={80} defaultValue={profile.surname1 || ''} /></label>
+          <label className="field"><span>Segundo apellido <em>opcional</em></span><input name="surname2" maxLength={80} defaultValue={profile.surname2 || ''} /></label>
+        </FormGrid>
+      </fieldset>
+      <fieldset className="form-group profile-contact-fields">
+        <legend>Contacto de rescate</legend>
+        <p className="form-description">Se muestra en las fichas QR de tus mascotas, salvo que hayas elegido otro contacto para alguna.</p>
         <CountryPhoneField label="Teléfono para llamadas" inputName="phone" countryName="phoneCountry" defaultValue={nationalDefault(profile.rescue_phone)} defaultCountry={countryDefault(profile.rescue_phone)} />
+        <label className="consent-check contact-editor__toggle"><input type="checkbox" checked={separateWhatsapp} onChange={(event) => setSeparateWhatsapp(event.target.checked)} /><span>Uso un número distinto para WhatsApp</span></label>
         {separateWhatsapp && <CountryPhoneField label="Número distinto para WhatsApp" inputName="whatsapp" countryName="whatsappCountry" defaultValue={nationalDefault(profile.whatsapp_phone)} defaultCountry={countryDefault(profile.whatsapp_phone)} />}
-      </FormGrid>
-      <label className="consent-check contact-editor__toggle"><input type="checkbox" checked={separateWhatsapp} onChange={(event) => setSeparateWhatsapp(event.target.checked)} /><span>Uso un número distinto para WhatsApp</span></label>
-      <p className="form-description">Por defecto, WhatsApp y llamadas usan el mismo número. Solo guardamos otro número cuando eliges separarlo.</p>
+      </fieldset>
       <FormMessage success={state.ok}>{state.message}</FormMessage>
-      <FormActions><Button type="submit" disabled={pending}>{pending ? 'Guardando…' : 'Guardar contacto'}</Button><span>La ficha QR nunca muestra tu nombre ni apellidos.</span></FormActions>
+      <FormActions><Button type="submit" disabled={pending}>{pending ? 'Guardando…' : 'Guardar contacto'}</Button></FormActions>
     </form>
   );
 }

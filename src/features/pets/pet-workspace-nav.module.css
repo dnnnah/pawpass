@@ -1,0 +1,34 @@
+.navigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .35rem;
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  padding: .4rem;
+}
+
+.navigation a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  gap: .5rem;
+  border-radius: .65rem;
+  padding: .5rem .25rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 780;
+}
+
+.navigation a:hover { background: var(--surface); color: var(--ink); }
+.navigation a[aria-current="page"] { background: var(--brand-soft); color: var(--brand-deep); text-decoration: underline; text-underline-offset: .22em; }
+.navigation a svg { color: inherit; }
+.navigation a:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 540px) {
+  .navigation { gap: .2rem; padding: .3rem; }
+  .navigation a { flex-direction: column; gap: .25rem; font-size: .8rem; }
+  .navigation a svg { width: 19px; height: 19px; }
+}

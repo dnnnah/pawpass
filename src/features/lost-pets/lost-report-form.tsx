@@ -1,5 +1,5 @@
 'use client';
-import { FormGrid } from '@/components/ui/form-layout';
+import { FormActions, FormGrid } from '@/components/ui/form-layout';
 
 import './lost-report-form.css';
 
@@ -50,23 +50,52 @@ export function LostReportForm({ petId, report }: { petId: string; report?: Lost
     }
     startTransition(() => action(data));
   }
-  return (
-    <div className={`lost-report-editor ${report ? 'lost-report-editor--active' : ''}`}>
-      <form action={action} onSubmit={prepareAndSubmit} className="form-stack lost-report-form">
-        {report ? <input type="hidden" name="reportId" value={report.id} /> : <input type="hidden" name="petId" value={petId} />}
-        {!report && <div className="lost-public-notice"><strong>La alerta será pública e indexable.</strong><p>Mostrará el nombre, los contactos de rescate, las alertas ya autorizadas para el QR y los detalles que agregues aquí. Si no indicas ubicación, aparecerá “Ubicación pendiente”.</p><label className="consent-check"><input type="checkbox" name="publicConsent" required /><span>Entiendo qué información se publicará y acepto crear la alerta.</span></label></div>}
-        <label className="field"><span>Última ubicación vista <em>opcional</em></span><input name="lastSeenLocation" maxLength={160} defaultValue={report?.last_seen_location || ''} placeholder="Ciudad, colonia o zona" /></label>
-        <fieldset className="lost-time-fields"><legend>Cuándo se perdió <em>opcional</em></legend><FormGrid columns={2}><label className="field"><span>Día aproximado</span><input type="date" name="lastSeenDate" defaultValue={lastSeenDate} /></label><label className="field"><span>Hora aproximada</span><input type="time" name="lastSeenTime" defaultValue={lastSeenTime} /></label></FormGrid><p>Completa el día y la hora, o deja ambos campos vacíos.</p></fieldset>
-        <label className="field"><span>¿Qué llevaba puesto? <em>opcional</em></span><input name="wearing" maxLength={160} defaultValue={report?.wearing || ''} placeholder="Ej. Collar azul y pechera roja" /></label>
+
+  const details = (
+    <>
+      <fieldset className="form-group">
+        <legend>Última vez que la viste</legend>
+        <label className="field"><span>Última ubicación vista <em>opcional</em></span><input name="lastSeenLocation" maxLength={160} defaultValue={report?.last_seen_location || ''} placeholder="Ciudad, colonia o zona" /><small>Si lo dejas vacío, la alerta mostrará «Ubicación pendiente».</small></label>
+        <div className="lost-time-fields">
+          <FormGrid columns={2}>
+            <label className="field"><span>Día aproximado</span><input type="date" name="lastSeenDate" aria-describedby="lost-time-help" defaultValue={lastSeenDate} /></label>
+            <label className="field"><span>Hora aproximada</span><input type="time" name="lastSeenTime" aria-describedby="lost-time-help" defaultValue={lastSeenTime} /></label>
+          </FormGrid>
+          <p id="lost-time-help">Completa el día y la hora, o deja ambos campos vacíos.</p>
+        </div>
+      </fieldset>
+      <fieldset className="form-group">
+        <legend>Cómo reconocerla y ayudar</legend>
+        <FormGrid columns={2}>
+          <label className="field"><span>¿Qué llevaba puesto? <em>opcional</em></span><input name="wearing" maxLength={160} defaultValue={report?.wearing || ''} placeholder="Ej. Collar azul y pechera roja" /></label>
+          <label className="field"><span>Recompensa informativa <em>opcional</em></span><input name="reward" inputMode="numeric" pattern="[0-9]*" maxLength={100} value={reward} onChange={(event) => { if (/^[0-9]*$/.test(event.target.value)) setReward(event.target.value); }} placeholder="Ej. 1000" /><small>Solo dígitos, sin símbolos ni decimales.</small>{legacyReward && <small>La recompensa anterior contiene texto. Escribe una cantidad en dígitos o deja el campo vacío para retirarla al guardar.</small>}</label>
+        </FormGrid>
         <label className="field"><span>Qué hacer si la ves <em>opcional</em></span><textarea name="message" maxLength={500} rows={3} defaultValue={report?.message || ''} placeholder="Ej. No la persigas. Llámame y mantén la distancia; se asusta si intentan cargarla." /></label>
-        <label className="field"><span>Recompensa informativa <em>opcional</em></span><input name="reward" inputMode="numeric" pattern="[0-9]*" maxLength={100} value={reward} onChange={(event) => { if (/^[0-9]*$/.test(event.target.value)) setReward(event.target.value); }} placeholder="Ej. 1000" /><small>Solo dígitos, sin símbolos ni decimales.</small>{legacyReward && <small>La recompensa anterior contiene texto. Escribe una cantidad en dígitos o deja el campo vacío para retirarla al guardar.</small>}</label>
-        <label className="field"><span>Foto reciente <em>opcional</em></span><input type="file" name="recentPhoto" accept="image/*" /></label>
-        <p className="form-description">Se convierte a WebP, con un máximo de 2000 px y 5 MB. Se borra del almacenamiento al recuperar a la mascota.</p>
-        <FormMessage role="alert">{photoError}</FormMessage>
-        <FormMessage success={state.ok}>{state.message}</FormMessage>
-        <Button variant="danger" type="submit" disabled={isPending}>{isPending ? 'Guardando…' : report ? 'Guardar cambios' : 'Publicar alerta ahora'}</Button>
-      </form>
-    </div>
+        <label className="field"><span>Foto reciente <em>opcional</em></span><input type="file" name="recentPhoto" accept="image/*" /><small>Se convierte a WebP (hasta 2000 px y 5 MB) y se elimina al confirmar el regreso.</small></label>
+      </fieldset>
+    </>
+  );
+
+  return (
+    <form action={action} onSubmit={prepareAndSubmit} className="form-stack lost-report-form">
+      {report ? <input type="hidden" name="reportId" value={report.id} /> : <input type="hidden" name="petId" value={petId} />}
+      {report ? details : (
+        <details className="lost-report-details">
+          <summary>Agregar detalles de búsqueda <small>Opcional</small></summary>
+          <div className="lost-report-details__fields">{details}</div>
+        </details>
+      )}
+      {!report && (
+        <div className="lost-public-notice">
+          <strong>La alerta aparecerá en el tablón público</strong>
+          <p>El tablón mostrará su nombre, los teléfonos de rescate, los avisos de cuidado que ya son públicos y los detalles del reporte. La alerta puede aparecer en buscadores.</p>
+          <label className="consent-check"><input type="checkbox" name="publicConsent" required /><span>Acepto publicar la alerta con estos datos.</span></label>
+        </div>
+      )}
+      <FormMessage role="alert">{photoError}</FormMessage>
+      <FormMessage success={state.ok}>{state.message}</FormMessage>
+      <FormActions><Button variant={report ? 'primary' : 'danger'} type="submit" disabled={isPending}>{isPending ? 'Guardando…' : report ? 'Guardar cambios' : 'Publicar alerta ahora'}</Button></FormActions>
+    </form>
   );
 }
 

@@ -1,17 +1,32 @@
 .auth-layout { position: relative; display: grid; min-height: 100svh; grid-template-columns: minmax(300px, 0.88fr) minmax(480px, 1.12fr); background: var(--paper); }
 .auth-layout__brand { position: absolute; z-index: 2; top: 2rem; left: max(2rem, calc((100vw - 1280px) / 2)); }
 .auth-layout__content { display: contents; }
-.auth-story { position: relative; display: flex; min-height: 100svh; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: #e4f0f5; padding: 7rem 3rem 4rem; }
-.auth-story > p { position: relative; margin: 2.8rem 0 0; color: #173d54; font-family: "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif; font-size: clamp(2rem, 3vw, 3rem); letter-spacing: -0.025em; line-height: 1.13; text-align: center; }
-.story-orbit { position: absolute; left: 50%; top: 45%; border: 1px solid #c3dce8; border-radius: 50%; transform: translate(-50%, -50%); }
-.story-orbit--outer { width: min(35vw, 440px); aspect-ratio: 1; }
-.story-orbit--inner { width: min(25vw, 320px); aspect-ratio: 1; }
-.story-paw { position: relative; z-index: 1; width: min(28vw, 240px); fill: var(--blue); transform: rotate(-8deg); }
-.story-note { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.6rem; margin-top: 1.2rem; border: 1px solid #c6dce6; border-radius: 999px; background: #f7fbfc; padding: 0.55rem 0.9rem; color: var(--ink-soft); font-size: 0.85rem; }
-.story-note__dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #4c93b3; }
+.auth-story {
+  position: relative;
+  display: flex;
+  min-height: calc(100svh - 6rem);
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  overflow: hidden;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--brand-soft);
+}
+.auth-story__image { position: absolute; inset: 0; }
+.auth-story__image img { object-fit: cover; object-position: center 45%; }
+.auth-story__caption {
+  position: relative;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border-radius: var(--radius-card);
+  background: var(--ink);
+  color: var(--paper);
+}
+.auth-story__caption p { max-width: 18ch; margin: 0 0 .65rem; font-family: var(--font-display); font-size: clamp(1.5rem, 2.75vw, 2.75rem); line-height: 1.12; }
+.auth-story__caption a { display: inline-flex; color: var(--paper); min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
+.auth-layout:has(.auth-story) .auth-layout__brand { border-radius: .65rem; padding: .45rem .75rem; background: var(--paper); }
 .auth-panel { align-self: center; width: min(100%, 540px); margin: 0 auto; padding: 6.5rem 3.25rem 4rem; }
 .auth-panel__intro { margin-bottom: 2rem; }
-.auth-panel__intro h1 { margin-bottom: 0.65rem; }
+.auth-panel__intro h1 { margin-bottom: 0.65rem; font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem); }
 .auth-panel__intro > p:last-child { margin-bottom: 0; color: var(--ink-soft); }
 .google-button { width: 100%; }
 .google-mark { width: 1.15rem; height: 1.15rem; }
@@ -35,11 +50,12 @@
 @media (max-width: 880px) {
   .auth-layout { display: block; min-height: 100svh; }
   .auth-layout__brand { top: 1.25rem; left: 1.25rem; }
+  .auth-layout:has(.auth-story) .auth-layout__brand { padding: 0; background: transparent; }
   .auth-story { display: none; }
   .auth-panel { width: min(100%, 560px); padding: 6.6rem 1.25rem 4rem; }
   .auth-footer { right: 1.25rem; bottom: 0.8rem; }
 }
-.auth-layout, .auth-story { min-height: calc(100svh - 145px); }
+.auth-layout { min-height: min(900px, 100svh); }
 
 .password-feedback { display: flex; align-items: flex-start; gap: .5rem; margin: -.35rem 0 0; color: var(--ink-soft); font-size: .9rem; }
 .password-feedback svg { width: 20px; height: 20px; flex: 0 0 20px; margin-top: .1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
