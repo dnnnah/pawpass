@@ -1,5 +1,5 @@
 .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--blue-deep); font-size: 1.55rem; font-weight: 750; letter-spacing: -0.045em; text-decoration: none; }
-.brand__paw { width: 1.8rem; height: 1.8rem; fill: currentColor; }
+.brand__paw { width: 1.8rem; height: 1.8rem; fill: var(--brand); }
 @media (max-width: 620px) { .pet-trail { flex-wrap: wrap; } }
 .pet-detail-contact { margin-top: 2.8rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
 .pet-detail-contact h2 { margin-bottom: 0.35rem; }
@@ -18,7 +18,7 @@
   .pet-note p { font-size: .88rem; }
   .pet-note > .pet-detail--sparkle { display: none; }
 }
-.pet-note { margin: 1rem 0; border-radius: 12px; background: #f3f8fb; padding: 1.2rem; }
+.pet-note { margin: 1rem 0; border-radius: 12px; background: var(--surface); padding: 1.2rem; }
 .pet-trail { display: flex; justify-content: center; align-items: center; gap: clamp(.75rem, 3vw, 2rem); margin: 1.5rem 0 2rem; padding: 1.2rem 0; }
 .pet-trail .pet-detail { width: 44px; height: 44px; }
 .pet-trail .pet-detail--dog { transform: rotate(-8deg); }
@@ -58,18 +58,26 @@
   .site-footer .brand__paw { width: 22px; height: 22px; }
 }
 .not-found-page { display: grid; min-height: min(74svh, 780px); place-items: center; padding: 2rem 1rem; }
-.not-found-card { width: min(100%, 680px); border: 1px solid #cddde2; border-radius: 20px; background: #fff; padding: clamp(1.25rem, 5vw, 2.5rem); text-align: center; }
+.not-found-card { width: min(100%, 680px); border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: clamp(1.25rem, 5vw, 2.5rem); text-align: center; }
 .not-found-card > .brand { justify-content: center; }
-.not-found-card__illustration { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1.8rem 0 .9rem; color: #176986; }
+.not-found-card__illustration { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1.8rem 0 .9rem; color: var(--brand); }
 .not-found-card__illustration .pet-detail--dog { width: 58px; height: 58px; }
 .not-found-card__illustration .pet-detail--sparkle { width: 25px; height: 25px; }
-.not-found-card__code { margin: 0 0 .35rem; color: #12556e; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.not-found-card__code { margin: 0 0 .35rem; color: var(--brand-deep); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .not-found-card h1 { margin: 0 auto .6rem; font-size: clamp(1.8rem, 5vw, 2.5rem); }
-.not-found-card > p:not(.not-found-card__code) { max-width: 48ch; margin: 0 auto; color: #526a74; }
+.not-found-card > p:not(.not-found-card__code) { max-width: 48ch; margin: 0 auto; color: var(--ink-soft); }
 .not-found-card__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin: 1.35rem 0 .5rem; }
 .not-found-card__actions .button { min-height: 48px; }
 .not-found-card__home { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
 @media (max-width: 620px) {
   .not-found-card__actions { flex-direction: column; }
   .not-found-card__actions .button { width: 100%; }
+}
+
+.site-footer { width: var(--page-width); margin-block: 2rem 0; padding-block: 1.5rem; }
+.site-footer__identity { display: grid; gap: .35rem; justify-items: start; }
+.site-footer__identity p { color: var(--ink-soft); font-weight: 600; }
+.site-footer__content nav a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 620px) {
+  .site-footer__content { align-items: flex-start; text-align: start; }
 }

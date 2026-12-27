@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#176986"/>
+  <rect width="64" height="64" fill="#b44413"/>
   <g fill="#fff" transform="translate(32 32) scale(.84) translate(-32 -32)">
     <ellipse cx="17" cy="20" rx="5" ry="7" transform="rotate(-26 17 20)"/>
     <ellipse cx="26" cy="13" rx="5.2" ry="7" transform="rotate(-9 26 13)"/>

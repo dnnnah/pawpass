@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#176986' };
+export const viewport: Viewport = { themeColor: '#b44413' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="es-MX" data-scroll-behavior="smooth"><body>{children}<SiteFooter /><PwaRegistration /></body></html>;
