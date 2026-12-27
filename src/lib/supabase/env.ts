@@ -1,5 +1,19 @@
+export function getSupabasePublicConfig() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!url || !key || key === 'sb_publishable_replace_me' || key.startsWith('sb_secret_')) return null;
+
+  try {
+    const target = new URL(url);
+    if (target.hostname === 'your-project.supabase.co' || !['https:', 'http:'].includes(target.protocol)) return null;
+    return { url, key };
+  } catch {
+    return null;
+  }
+}
+
 export function hasSupabaseEnvironment(): boolean {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+  return getSupabasePublicConfig() !== null;
 }
 
 function normalizeOrigin(value: string | undefined, protocol = 'https:'): string | null {
@@ -33,10 +47,6 @@ export function getAuthCallbackOrigin(requestOrigin: string, environment: NodeJS
 
 export function isLocalTestLoginEnabled(): boolean {
   if (process.env.NODE_ENV !== 'development') return false;
-  try {
-    const host = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || '').hostname;
-    return host === 'localhost' || host === '127.0.0.1' || host === '::1';
-  } catch {
-    return false;
-  }
+  const config = getSupabasePublicConfig();
+  return !!config && ['localhost', '127.0.0.1', '[::1]'].includes(new URL(config.url).hostname);
 }
