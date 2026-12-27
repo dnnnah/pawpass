@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'pawpass-shell-v3';
-const STATIC_CACHE = 'pawpass-static-v3';
+const SHELL_CACHE = 'pawpass-shell-v4';
+const STATIC_CACHE = 'pawpass-static-v4';
 const OFFLINE_PAGE = '/offline.html';
 const PUBLIC_ASSETS = new Set([
   '/paw-mark.svg',
