@@ -22,22 +22,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
       - name: Limpiar un stack Supabase previo del runner
-        run: npx --no-install supabase stop --no-backup
-      - run: npx --no-install supabase start
-      - run: npx --no-install supabase db reset
+        run: bunx supabase stop --no-backup
+      - run: bunx supabase start
+      - run: bunx supabase db reset
       - name: Preparar entorno local efímero
-        run: npx --no-install supabase status --output env | node scripts/export-local-e2e-env.mjs
-      - run: npm test
-      - run: npx --no-install supabase test db
-      - run: npm run lint
-      - run: npm run build
-      - run: npm run typecheck
-      - run: npm run audit:assets
-      - run: npm run test:e2e
+        run: bunx supabase status --output env | node scripts/export-local-e2e-env.mjs
+      - run: bun run test
+      - run: bunx supabase test db
+      - run: bun run lint
+      - run: bun run build
+      - run: bun run typecheck
+      - run: bun run audit:assets
+      - run: bun run test:e2e
       - name: Guardar reporte E2E si falla
         if: failure()
         uses: actions/upload-artifact@v4
@@ -47,4 +49,4 @@ jobs:
           if-no-files-found: ignore
       - name: Detener Supabase local
         if: always()
-        run: npx --no-install supabase stop --no-backup
+        run: bunx supabase stop --no-backup

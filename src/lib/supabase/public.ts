@@ -1,8 +1,8 @@
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { getSupabasePublicConfig } from './env';
 
 export function createPublicClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return null;
-  return createSupabaseClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const config = getSupabasePublicConfig();
+  if (!config) return null;
+  return createSupabaseClient(config.url, config.key, { auth: { persistSession: false, autoRefreshToken: false } });
 }

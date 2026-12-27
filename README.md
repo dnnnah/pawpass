@@ -87,28 +87,30 @@ Para profundizar en el alcance del producto y sus decisiones funcionales, consul
 
 ### Requisitos previos
 
-- **Node.js 22** y **npm** para instalar dependencias e iniciar Next.js.
+- **Bun 1.5** (y **Node.js 22** para scripts auxiliares) para instalar dependencias e iniciar Next.js.
 - **Docker** para levantar los servicios de Supabase local.
-- Supabase CLI está incluida entre las dependencias de desarrollo y se puede ejecutar con `npx`.
+- Supabase CLI está incluida entre las dependencias de desarrollo y se puede ejecutar con `bunx`.
 
 ### Instalación
 
 Desde la raíz del repositorio, instalá las dependencias y prepará un archivo de configuración para tu entorno de desarrollo:
 
 ```sh
-npm ci
+bun install --frozen-lockfile
 cp .env.example .env.local
 ```
 
-Completá el archivo local con valores de **tu propio entorno de desarrollo**. No uses datos de cuentas reales para experimentar con el proyecto.
+Si ya tienes un proyecto de Supabase alojado, configura `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` con la URL y la clave publicable del proyecto. Con `NEXT_PUBLIC_SITE_URL=http://localhost:3000`, el arranque es `bun run dev`. El registro y la recuperación por correo requieren que Supabase permita las redirecciones correspondientes a ese origen.
+
+Las cargas, las eliminaciones y otras operaciones privilegiadas requieren además `SUPABASE_SERVICE_ROLE_KEY`, una clave de servidor que solo va en `.env.local` o en el entorno privado del despliegue. Usa un proyecto de desarrollo para las pruebas que modifiquen datos.
 
 ### Servicios locales
 
 Con Docker en marcha, iniciá Supabase y prepará la base de datos de desarrollo:
 
 ```sh
-npx supabase start
-npm run db:reset
+bunx supabase start
+bun run db:reset
 ```
 
 `db:reset` reinicia **la base local** y carga migraciones y datos de desarrollo. No lo ejecutes sobre una base con información que quieras conservar.
@@ -116,7 +118,7 @@ npm run db:reset
 Después, iniciá la aplicación:
 
 ```sh
-npm run dev
+bun run dev
 ```
 
 Abrí la dirección local que Next.js indique en la terminal. Para conocer la experiencia sin preparar un recorrido completo, podés comenzar por la demo.
@@ -125,15 +127,15 @@ Abrí la dirección local que Next.js indique en la terminal. Para conocer la ex
 
 | Comando | Uso |
 |---|---|
-| `npm run dev` | Inicia Next.js en modo desarrollo. |
-| `npm run build` | Genera la compilación de la aplicación. |
-| `npm run start` | Ejecuta la aplicación compilada. |
-| `npm test` | Ejecuta las pruebas unitarias con Vitest. |
-| `npm run lint` | Revisa el proyecto con ESLint. |
-| `npm run typecheck` | Comprueba los tipos de TypeScript. |
-| `npm run test:e2e` | Ejecuta las pruebas de navegador con Playwright; requiere la compilación y los servicios locales. |
-| `npm run audit:assets` | Audita los recursos por ruta; requiere una compilación previa. |
-| `npm run db:reset` | Reinicia la base de datos de desarrollo local. |
+| `bun run dev` | Inicia Next.js en modo desarrollo. |
+| `bun run build` | Genera la compilación de la aplicación. |
+| `bun run start` | Ejecuta la aplicación compilada. |
+| `bun run test` | Ejecuta las pruebas unitarias con Vitest. |
+| `bun run lint` | Revisa el proyecto con ESLint. |
+| `bun run typecheck` | Comprueba los tipos de TypeScript. |
+| `bun run test:e2e` | Ejecuta las pruebas de navegador con Playwright; requiere la compilación y los servicios locales. |
+| `bun run audit:assets` | Audita los recursos por ruta; requiere una compilación previa. |
+| `bun run db:reset` | Reinicia la base de datos de desarrollo local. |
 
 Para una comprobación habitual de cambios de código, ejecutá las pruebas unitarias, el análisis estático y la comprobación de tipos. Las pruebas de navegador requieren preparar previamente la compilación y los servicios indicados arriba.
 
