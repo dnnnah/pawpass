@@ -1,3 +1,4 @@
+import { PetWorkspaceNav } from '@/features/pets/pet-workspace-nav';
 import { PageFrame, PageContent, PageHeading } from '@/components/ui/page-layout';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -20,7 +21,7 @@ export default async function HealthRecordPage({ params }: Props) {
   const { id } = await params;
   if (!isUuid(id)) notFound();
   const supabase = await createClient();
-  if (!supabase) return <main className="setup-page"><h1>Conecta Supabase para continuar</h1><p>El carnet privado necesita una sesión segura con el proyecto de datos.</p></main>;
+  if (!supabase) redirect('/acceso');
   const { data } = await supabase.auth.getClaims();
   const identity = getIdentityFromClaims(data?.claims);
   if (!identity) redirect('/acceso');
@@ -43,7 +44,8 @@ export default async function HealthRecordPage({ params }: Props) {
       <AppHeader active="pets" />
       <PageContent className="health-record-main">
         <Link className="back-link" href={`/mascotas/${pet.id}`}>← Volver a la ficha de {pet.name}</Link>
-        <PageHeading title={`Carnet de salud de ${pet.name}`} description="Guarda y consulta vacunas, desparasitaciones, intervenciones y documentos en un solo lugar." aside={<span className="section-count">{pet.species === 'perro' ? 'Perro' : 'Gato'} · Carnet privado</span>} />
+        <PageHeading title={`Carnet de salud de ${pet.name}`} description="Aquí puedes registrar sus cuidados y consultar su historial. Solo tú puedes acceder al carnet." aside={<span className="section-count">{pet.species === 'perro' ? 'Perro' : 'Gato'} · Carnet privado</span>} />
+        <PetWorkspaceNav petId={pet.id} active="health" />
         <HealthRecordManager
           petId={pet.id}
           species={pet.species as PetSpecies}

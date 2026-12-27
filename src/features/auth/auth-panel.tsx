@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { FormMessage } from '@/components/ui/form-message';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useId, useState } from 'react';
 import { passwordLogin } from './password-login';
 import { createClient } from '@/lib/supabase/client';
@@ -102,8 +103,9 @@ export function AuthPanel({ configured, showDevTestAccount = false, initialMode 
 
       {!configured && (
         <div className="notice" role="status">
-          <strong>Falta conectar Supabase</strong>
-          <span>Copia <code>.env.example</code> como <code>.env.local</code> y agrega la URL y la clave pública de tu proyecto.</span>
+          <strong>El acceso todavía no está disponible</strong>
+          <span>Mientras se habilita la conexión, puedes conocer las fichas y el carnet en la demo.</span>
+          <Link href="/demo" className="text-button">Explorar demo</Link>
         </div>
       )}
 

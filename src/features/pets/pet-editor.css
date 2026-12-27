@@ -1,17 +1,3 @@
-
-.pet-setup-step { display: grid; gap: .9rem; }
-.pet-created { border-top: 1px solid var(--line); padding-top: 1.2rem; }
-.pet-created h3 { margin-bottom: .35rem; font-family: var(--font-body); font-size: 1.6rem; }
-.pet-created p { margin-bottom: .6rem; }
-.pet-created__mark { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: var(--blue-light); color: var(--blue-deep); font-weight: 800; }
-.pet-details-editor { margin-top: 1.7rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 1.2rem; }
-.pet-details-editor > summary { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 1rem; color: var(--blue-deep); cursor: pointer; list-style: none; }
-.pet-details-editor > summary::-webkit-details-marker { display: none; }
-.pet-details-editor > summary strong, .pet-details-editor > summary small { display: block; }
-.pet-details-editor > summary strong { color: var(--ink); font-size: 1.08rem; }
-.pet-details-editor > summary small { margin-top: .2rem; color: var(--ink-soft); font-size: .82rem; }
-.pet-details-editor > summary > span:last-child { font-size: .85rem; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
-.pet-details-editor[open] > summary { margin-bottom: 1.2rem; }
 .pet-details-editor, .pet-photo-editor, .pet-detail-contact { margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); padding: 1.5rem; }
 .editor-heading h2, .pet-photo-editor h2, .pet-detail-contact h2 { margin-bottom: .45rem; font-family: inherit; font-size: 1.4rem; letter-spacing: -.02em; }
 .editor-heading p { margin-bottom: 1.5rem; color: var(--ink-soft); font-size: .9rem; }
@@ -23,19 +9,17 @@
 .pet-details-editor .editor-heading p:last-child { margin: 0; }
 .editor-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
 
-.photo-upload-form input[type="file"] { padding: .6rem; background: #f7fafb; }
-.photo-upload-form input::file-selector-button { margin-right: .65rem; border: 1px solid #527483; border-radius: 6px; background: #fff; padding: .4rem .6rem; color: var(--ink); font: inherit; cursor: pointer; }
-#cuidados, #identidad, #fotografia, #contactos { scroll-margin-top: 100px; }
+.photo-upload-form input[type="file"] { padding: .6rem; background: var(--surface); }
+.photo-upload-form input::file-selector-button { margin-right: .65rem; border: 1px solid var(--action-border); border-radius: 6px; background: #fff; padding: .4rem .6rem; color: var(--ink); font: inherit; cursor: pointer; }
 .editor-loss-notice { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; margin-bottom: 1rem; border-radius: 12px; background: var(--danger-soft); padding: .8rem 1rem; color: var(--danger); }
-.pet-editor-navbar { position: sticky; top: 76px; z-index: 2; display: flex; overflow-x: auto; max-width: 100%; overscroll-behavior-x: contain; gap: .25rem; margin: 0 0 1.5rem; border-bottom: 1px solid var(--line); background: #fff; padding: .4rem 0; }
-.pet-editor-navbar a { display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 46px; gap: .4rem; border-radius: 12px; padding: .5rem .75rem; color: var(--blue-deep); font-weight: 750; text-decoration: none; }
-.pet-editor-navbar a[aria-current], .pet-editor-navbar a:hover, .pet-editor-navbar a:focus-visible { background: var(--blue-light); }
 .pet-detail-main h2 .editor-icon { margin-right: .5rem; }
 .editor-photo-current { width: min(100%, 400px); margin: 1rem 0; }
 .editor-photo-current img { display: block; max-width: 100%; width: 100%; height: auto; border-radius: 12px; }
-.editor-overview { margin: 1.5rem 0; border: 1px solid var(--line); border-radius: 16px; background: #f4f9fb; padding: 1.5rem; }
-.editor-overview--documents { background: #faf8ff; border-color: #d5cbed; }
-.editor-overview--care { background: #faf8ff; border-color: #d5cbed; }
+.editor-overview { margin: 1.5rem 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); padding: 1.5rem; }
+.editor-overview--health { border-color: var(--care-line); background: var(--care-soft); }
+.editor-overview--health h2 { color: var(--care-ink); }
+.editor-overview--documents { background: var(--action-hover); }
+.editor-overview--documents h2 { color: var(--action-secondary); }
 .editor-overview header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; }
 .editor-overview h2 { margin: 0; font-size: 1.5rem; }
 .editor-overview header > span { color: var(--ink-soft); font-size: .85rem; }
@@ -44,11 +28,32 @@
 .editor-summary-list li { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; border-top: 1px solid var(--line); padding: .85rem 0; overflow-wrap: anywhere; }
 .editor-summary-list small { flex-basis: 100%; color: var(--ink-soft); }
 .editor-summary-list span { font-size: .85rem; }
-.editor-expand .care-section { margin: .75rem 0 0; }
-.pet-detail-main section[id] { scroll-margin-top: 160px; }
 @media (max-width: 760px) {
-  .pet-editor-navbar { margin-inline: 0; padding-inline: 0; }
   .editor-overview { padding: 1.1rem; }
 }
 
-@media (max-width: 620px) { .pet-editor-navbar { top: 64px; } }
+
+.pet-delete { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.pet-delete__form { max-width: 36rem; margin-top: .85rem; border: 1px solid var(--status-critical-line); border-radius: var(--radius-card); background: var(--danger-soft); padding: var(--panel-padding); }
+
+.pet-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+.pet-editor-tools { min-width: 0; }
+.pet-editor-tools .qr-tools { margin: 0; }
+.pet-editor-tools .qr-tools__actions { grid-template-columns: minmax(0, 1fr); }
+.pet-editor-tools #placa { scroll-margin-top: calc(var(--header-height) + 1rem); }
+.pet-editor-fields section:last-child { margin-bottom: 0; }
+.pet-detail-main section[id], .pet-detail-main #cuidados { scroll-margin-top: calc(var(--header-height) + 1rem); }
+.editor-photo-current { display: grid; min-height: 5rem; align-items: center; justify-items: center; border-radius: .7rem; background: var(--surface); text-align: center; }
+.editor-photo-current p { margin: 0; padding: .75rem; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .pet-editor-grid { grid-template-columns: minmax(0, 1fr); }
+  .pet-editor-tools { display: grid; gap: 1rem; }
+  .pet-editor-tools .pet-photo-editor { margin: 0; }
+}

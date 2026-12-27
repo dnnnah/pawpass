@@ -22,14 +22,16 @@ export default async function AccountPage() {
     <PageFrame className="account-shell">
       <AppHeader active="account" />
       <PageContent className="account-settings">
-        <PageHeading eyebrow="Configuración privada" title="Mi cuenta" description="Administra tu identidad y los contactos que reciben las alertas de rescate." />
-        <section className="section-panel account-contact-panel" aria-labelledby="contact-heading">
-          <ProfileForm profile={profileData} email={identity.email || ''} />
-        </section>
-        <section className="account-privacy-note" aria-labelledby="privacy-heading">
-          <h2 id="privacy-heading">Tu privacidad</h2>
-          <p>Tu nombre y apellidos permanecen privados. En las fichas públicas solo aparecen los contactos de rescate y los datos que autorizas.</p>
-        </section>
+        <PageHeading title="Mi cuenta" description="Administra tu identidad y los contactos que reciben las alertas de rescate." />
+        <div className="account-settings-grid">
+          <section className="section-panel account-contact-panel" aria-labelledby="contact-heading">
+            <ProfileForm profile={profileData} email={identity.email || ''} />
+          </section>
+          <aside className="account-privacy-note" aria-labelledby="privacy-heading">
+            <h2 id="privacy-heading">Tu privacidad</h2>
+            <p>Tu nombre y apellidos permanecen privados. En las fichas públicas solo aparecen los contactos de rescate y los datos que autorizas.</p>
+          </aside>
+        </div>
         <DeleteAccountForm />
       </PageContent>
     </PageFrame>

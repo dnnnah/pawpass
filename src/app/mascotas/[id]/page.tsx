@@ -2,7 +2,6 @@ import { PetEditor } from '@/features/pets/pet-editor';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { type CareAlertRecord } from '@/features/care-alerts/care-alert-manager';
-import { BrandMark } from '@/features/auth/brand-mark';
 import type { LostReportRow } from '@/features/lost-pets/lost-report-state';
 import { createClient } from '@/lib/supabase/server';
 import { createPhotoUrl } from '@/lib/supabase/photo-url';
@@ -16,7 +15,7 @@ type Props = { params: Promise<{ id: string }> };
 export default async function PetPage({ params }: Props) {
   const { id } = await params;
   const supabase = await createClient();
-  if (!supabase) return <SetupRequired />;
+  if (!supabase) redirect('/acceso');
   const { data } = await supabase.auth.getClaims();
   const identity = getIdentityFromClaims(data?.claims);
   if (!identity) redirect('/acceso');
@@ -37,8 +36,4 @@ export default async function PetPage({ params }: Props) {
   const code = codeRecord?.code || '';
   const photoUrl = await createPhotoUrl('pet-photos', pet.primary_photo_path, supabase);
   return <PetEditor pet={pet} code={code} photoUrl={photoUrl} report={report as LostReportRow | null} alerts={(alerts || []) as CareAlertRecord[]} records={records || []} documents={documents || []} />;
-}
-
-function SetupRequired() {
-  return <main className="setup-page"><BrandMark /><h1>Conecta Supabase para continuar</h1><p>La ficha privada de la mascota necesita conexión con el proyecto de datos.</p></main>;
 }

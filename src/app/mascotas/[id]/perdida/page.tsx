@@ -1,3 +1,4 @@
+import { PetWorkspaceNav } from '@/features/pets/pet-workspace-nav';
 import { PetStatusBadge } from '@/features/pets/pet-status';
 import { PageFrame, PageContent, PageHeading } from '@/components/ui/page-layout';
 import { RescueQrTools } from '@/features/pets/rescue-qr-tools';
@@ -26,7 +27,7 @@ type Props = { params: Promise<{ id: string }> };
 export default async function LostReportPage({ params }: Props) {
   const { id } = await params;
   const supabase = await createClient();
-  if (!supabase) return <main className="setup-page"><h1>Conecta Supabase para continuar</h1><p>El reporte de pérdida necesita una sesión segura con el proyecto de datos.</p></main>;
+  if (!supabase) redirect('/acceso');
   const { data } = await supabase.auth.getClaims();
   const identity = getIdentityFromClaims(data?.claims);
   if (!identity) redirect('/acceso');
@@ -52,12 +53,32 @@ export default async function LostReportPage({ params }: Props) {
       <AppHeader active="pets" />
       <PageContent className="lost-report-page">
         <Link className="back-link" href={`/mascotas/${pet.id}`}>← Volver a la ficha de {pet.name}</Link>
-        <PageHeading className={`lost-report-page__state ${activeReport ? 'lost-report-page__state--lost' : 'lost-report-page__state--home'}`} eyebrow="Estado actual" title={activeReport ? `${pet.name} está reportada como perdida` : `${pet.name} está en casa`} description={activeReport ? 'La alerta está publicada y aparece en el tablón público. Cuando vuelva, confirma su regreso aquí.' : 'La alerta pública solo se activa cuando tú decides reportar que se perdió.'} aside={<PetStatusBadge status={activeReport ? 'lost' : 'home'} />} />
-        {code?.code && <Link className="button button--outline lost-page-view-link" href={getPublicPetViewHref(code.code, Boolean(activeReport))}>Ver ficha pública</Link>}
-        <section className="lost-report-page__form" aria-labelledby="lost-form-heading"><header><span className="eyebrow">{activeReport ? 'Alerta pública activa' : 'Ayúdale a volver a casa'}</span><h2 id="lost-form-heading">{activeReport ? 'Editar datos del reporte' : 'Reportar que se perdió'}</h2><p>{activeReport ? 'Actualiza la última ubicación, el momento aproximado y los detalles visibles para quien pueda encontrarla.' : 'La publicación es pública. Revisa el aviso de privacidad y confirma antes de compartir los datos.'}</p></header><LostReportForm petId={pet.id} report={activeReport} /></section>
-        {activeReport && <LostPosterDisclosure><LostPosterPanel pet={pet} code={code?.code || ''} photoUrl={photoUrl} phone={phone || null} whatsapp={whatsapp || null} report={activeReport} alerts={(alerts || []) as CareAlertRecord[]} /></LostPosterDisclosure>}
-        {activeReport && <section className="lost-report-page__recovery" id="confirmar-regreso" aria-labelledby="recovery-heading"><div><span className="eyebrow">¿Ya se reunió con su familia?</span><h2 id="recovery-heading">Confirma que ya está en casa</h2><p>Esto cerrará la alerta pública, retirará la foto reciente y mostrará el aviso de regreso en su QR durante 30 días.</p></div><RecoverPetForm report={activeReport} /></section>}
-        {code?.code && <RescueQrTools url={getRescueQrUrl(code.code, getSiteUrl())} code={code.code} name={pet.name} />}
+        <PageHeading className={`lost-report-page__state ${activeReport ? 'lost-report-page__state--lost' : ''}`} title={activeReport ? `${pet.name} tiene una alerta activa` : `${pet.name} está en casa`} description={activeReport ? 'Su alerta aparece en el tablón. Confirma su regreso cuando vuelva a casa.' : 'Si se pierde, publica una alerta para que puedan ayudar a encontrarla.'} aside={<PetStatusBadge status={activeReport ? 'lost' : 'home'} />} />
+        <PetWorkspaceNav petId={pet.id} active="search" />
+        {(code?.code || activeReport) && (
+          <nav className="lost-report-page__links" aria-label="Acciones de la alerta">
+            {code?.code && <Link className="button button--outline" href={getPublicPetViewHref(code.code, Boolean(activeReport))}>Ver ficha pública</Link>}
+            {activeReport && <Link className="button button--outline" href="#confirmar-regreso">Confirmar regreso</Link>}
+          </nav>
+        )}
+        <div className="lost-report-page__layout">
+          <div>
+            <section className="lost-report-page__form" aria-labelledby="lost-form-heading">
+              <header>
+                <h2 id="lost-form-heading">{activeReport ? 'Editar datos del reporte' : 'Reportar que se perdió'}</h2>
+                <p>{activeReport ? 'Actualiza la información visible para quien pueda encontrarla.' : 'Puedes publicar ahora y completar el reporte después.'}</p>
+              </header>
+              <LostReportForm petId={pet.id} report={activeReport} />
+            </section>
+          </div>
+          {(activeReport || code?.code) && (
+            <aside className="lost-report-page__tools" aria-label="Cartel, regreso y ficha QR">
+              {activeReport && <LostPosterDisclosure><LostPosterPanel pet={pet} code={code?.code || ''} photoUrl={photoUrl} phone={phone || null} whatsapp={whatsapp || null} report={activeReport} alerts={(alerts || []) as CareAlertRecord[]} /></LostPosterDisclosure>}
+              {activeReport && <section className="lost-report-page__recovery" id="confirmar-regreso" aria-labelledby="recovery-heading"><div><h2 id="recovery-heading">Confirma que ya está en casa</h2><p>Esto cerrará la alerta pública, retirará la foto reciente y mostrará el aviso de regreso en su QR durante 30 días.</p></div><RecoverPetForm report={activeReport} /></section>}
+              {code?.code && <RescueQrTools url={getRescueQrUrl(code.code, getSiteUrl())} code={code.code} name={pet.name} />}
+            </aside>
+          )}
+        </div>
 
       </PageContent>
     </PageFrame>

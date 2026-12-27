@@ -2,6 +2,7 @@
 
 import { FormMessage } from '@/components/ui/form-message';
 
+import { EditorIcon } from '@/features/pets/editor-icon';
 import { Button } from '@/components/ui/button';
 
 import './rescue-qr-tools.css';
@@ -36,7 +37,7 @@ export function RescueQrTools({ url, code, name }: { url: string; code: string; 
       const target = URL.createObjectURL(blob);
       const link = document.createElement('a'); link.href = target; link.download = `pawpass-qr-${code}.${format}`; link.click();
       window.setTimeout(() => URL.revokeObjectURL(target), 10000);
-      setMessage(`QR en ${format.toUpperCase()} preparado. Si no se guardó, revisa los permisos de descarga del navegador.`);
+      setMessage(`Descarga del QR en ${format.toUpperCase()} iniciada.`);
     } catch (error) { setMessage(error instanceof Error ? error.message : 'No pudimos descargar el QR. Inténtalo de nuevo.'); }
     finally { if (sourceUrl) URL.revokeObjectURL(sourceUrl); setBusy(false); }
   }
@@ -46,5 +47,24 @@ export function RescueQrTools({ url, code, name }: { url: string; code: string; 
       else { await navigator.clipboard.writeText(url); setMessage('Enlace copiado. Puedes pegarlo en un mensaje.'); }
     } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) setMessage('No pudimos compartirlo. Copia la dirección que aparece debajo del QR.'); }
   }
-  return <section className="qr-tools" aria-labelledby="qr-heading"><h2 id="qr-heading">Su QR permanente</h2><div ref={qr} className="qr-tools__code"><QRCodeSVG value={url} size={240} level="M" marginSize={4} title={`Código QR de ${name}`} /></div><a href={url}>{url}</a><p>Este código siempre abre la ficha vigente. Descarga PNG para mensajes o SVG para imprimir a cualquier tamaño. Abre el archivo descargado y elige Imprimir. Conserva el margen blanco y prueba escanearlo antes de hacer varias copias.</p><div className="qr-tools__actions"><Button disabled={busy} onClick={() => void download('png')}>Descargar PNG</Button><Button variant="outline" disabled={busy} onClick={() => void download('svg')}>Descargar SVG</Button><Button variant="text" onClick={() => void share()}>Compartir ficha</Button></div><FormMessage>{message}</FormMessage></section>;
+  return (
+    <section className="qr-tools" aria-labelledby="qr-heading">
+      <h2 id="qr-heading"><EditorIcon kind="qr" /> Código QR de rescate</h2>
+      <p>Abre la ficha de {name}, incluso si cambias sus datos.</p>
+      <div ref={qr} className="qr-tools__code">
+        <QRCodeSVG value={url} size={240} level="M" marginSize={4} title={`Código QR de ${name}`} />
+      </div>
+      <a href={url}>{url}</a>
+      <div className="qr-tools__actions">
+        <Button onClick={() => void share()}>Compartir enlace</Button>
+        <Button variant="outline" disabled={busy} onClick={() => void download('png')}>Guardar imagen (PNG)</Button>
+      </div>
+      <details className="qr-tools__print">
+        <summary>Imprimir para una placa</summary>
+        <p>Descarga el SVG y ábrelo para imprimir. Conserva el margen blanco y prueba escanearlo antes de hacer copias.</p>
+        <Button variant="outline" disabled={busy} onClick={() => void download('svg')}>Descargar SVG</Button>
+      </details>
+      <FormMessage>{message}</FormMessage>
+    </section>
+  );
 }

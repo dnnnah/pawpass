@@ -3,12 +3,12 @@
 .field { display: flex; min-width: 0; flex-direction: column; gap: 0.4rem; margin: 0; border: 0; padding: 0; }
 .field > span, .field legend { color: var(--ink); font-size: var(--text-label); font-weight: 700; }
 .field em { color: var(--ink-soft); font-size: 0.8rem; font-style: normal; font-weight: 450; }
-.field input, .field select, .phone-field__row input, .phone-field__row select { width: 100%; min-height: 48px; border: 1px solid #9db3bf; border-radius: var(--radius-field); background: #fff; padding: 0.7rem 0.8rem; color: var(--ink); }
-.field input::placeholder, .phone-field__row input::placeholder { color: #60798a; opacity: 1; }
+.field input, .field select, .phone-field__row input, .phone-field__row select { width: 100%; min-height: 48px; border: 1px solid var(--field-border); border-radius: var(--radius-field); background: #fff; padding: 0.7rem 0.8rem; color: var(--ink); }
+.field input::placeholder, .field textarea::placeholder, .phone-field__row input::placeholder { color: var(--ink-soft); opacity: 1; }
 .field small, .phone-field > small { color: var(--ink-soft); font-size: 0.8rem; }
-.form-message { margin: 0; border-radius: 8px; background: #edf4f6; padding: 0.65rem 0.8rem; color: var(--ink); font-size: 0.9rem; }
+.form-message { margin: 0; border-radius: 8px; background: var(--surface); padding: 0.65rem 0.8rem; color: var(--ink); font-size: 0.9rem; }
 .form-message--success { background: var(--blue-light); color: var(--blue-deep); }
-.notice { display: flex; flex-direction: column; gap: 0.25rem; margin: 1rem 0; border-radius: 9px; background: #eaf3f7; padding: 0.9rem 1rem; color: var(--ink); font-size: 0.9rem; }
+.notice { display: flex; flex-direction: column; gap: 0.25rem; margin: 1rem 0; border-radius: 9px; background: var(--surface); padding: 0.9rem 1rem; color: var(--ink); font-size: 0.9rem; }
 .notice span { color: var(--ink-soft); }
 .form-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .form-heading { margin-bottom: 0.4rem; }
@@ -24,12 +24,12 @@
 .phone-field__row select { text-overflow: ellipsis; }
 .form-actions { display: flex; align-items: center; gap: 1rem; }
 .form-actions > span { color: var(--ink-soft); font-size: 0.82rem; }
-.contact-editor { grid-column: 1 / -1; border-top: 1px solid #dce6eb; padding-top: 0.8rem; }
+.contact-editor { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 0.8rem; }
 .contact-editor summary { width: fit-content; color: var(--blue-deep); font-size: 0.89rem; font-weight: 700; cursor: pointer; }
 .contact-editor__body { margin-top: 1rem; }
 .contact-editor__toggle { align-items: flex-start; }
 .contact-editor__toggle input { flex: 0 0 auto; margin-top: 0.35rem; }
-.privacy-summary { display: flex; align-items: flex-start; gap: 0.8rem; border-radius: 10px; background: #e9f3f7; padding: 0.9rem 1rem; }
+.privacy-summary { display: flex; align-items: flex-start; gap: 0.8rem; border-radius: 10px; background: var(--brand-soft); padding: 0.9rem 1rem; }
 .privacy-summary > svg { width: 1.5rem; height: 1.5rem; flex: 0 0 auto; fill: none; stroke: var(--blue-deep); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .privacy-summary strong { display: block; margin-bottom: 0.25rem; }
 .privacy-summary p { margin-bottom: 0.15rem; color: var(--ink-soft); font-size: 0.86rem; }
@@ -50,13 +50,9 @@
 .danger-zone h2 { margin-bottom: .5rem; color: #842932; font-size: 1.4rem; }
 .danger-zone p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .danger-zone__form { align-self: start; }
-.danger-zone__details { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: .7rem; }
-.danger-zone__details > summary { display: inline-flex; min-height: 44px; align-items: center; color: #842932; font-size: .9rem; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-.danger-zone__details[open] > summary { margin-bottom: .8rem; }
-.danger-zone__details p { margin: 0; color: var(--ink-soft); font-size: .87rem; }
 .danger-zone .consent-check { font-size: .84rem; }
 .form-actions { flex-wrap: wrap; }
-.field textarea { width: 100%; min-height: 88px; border: 1px solid #9db3bf; border-radius: 9px; background: #fff; padding: .7rem .8rem; color: var(--ink); resize: vertical; }
+.field textarea { width: 100%; min-height: 88px; border: 1px solid var(--field-border); border-radius: 9px; background: #fff; padding: .7rem .8rem; color: var(--ink); resize: vertical; }
 
 @media (max-width: 760px) {
   .danger-zone { grid-template-columns: 1fr; gap: 1.2rem; }
@@ -65,10 +61,29 @@
 .field select, .phone-field__row select {
   appearance: none;
   padding-right: 2.6rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23176986' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23b44413' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right .85rem center;
   background-size: 20px;
 }
-.field select:focus, .phone-field__row select:focus { border-color: var(--blue); background-color: #f3f9fc; }
+.field select:focus, .phone-field__row select:focus { border-color: var(--blue); background-color: var(--surface); }
 @media (forced-colors: active) { .field select, .phone-field__row select { appearance: auto; background-image: none; } }
+
+.form-group {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-action);
+  background: var(--surface);
+  padding: clamp(.75rem, 3vw, 1.15rem);
+}
+
+.form-group > legend {
+  max-width: 100%;
+  padding-inline: .35rem;
+  color: var(--ink);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}

@@ -3,7 +3,7 @@ import { PageFrame, PageContent, PageHeading, EmptyState } from '@/components/ui
 import { getOwnedReports } from '@/features/lost-pets/owned-reports';
 import { LostBoardMessages } from '@/features/lost-pets/lost-board-messages';
 import { LostSpeciesFilter } from '@/features/lost-pets/lost-species-filter';
-import { PetTrail } from '@/features/brand/pet-note';
+import { EditorIcon } from '@/features/pets/editor-icon';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AppHeader } from '@/features/navigation/app-header';
@@ -49,11 +49,12 @@ export default async function LostPetsPage({ searchParams }: Props) {
     <PageFrame className="account-shell public-lost-shell">
         <AppHeader active="lost" signedIn={Boolean(identity)} />
       <PageContent className="lost-board">
-        <PageHeading title="Mascotas perdidas" description="Ayúdanos a compartir estas alertas activas y a reunir a cada mascota con su familia." />
-        <PetTrail />
+        <PageHeading className="lost-board__heading" title="Mascotas perdidas" description="Si reconoces a una mascota, abre su alerta para ver dónde se perdió y contactar a su familia." aside={<span className="lost-board__heading-icon"><EditorIcon kind="pin" /></span>} />
         <LostBoardMessages />
-        <LostSpeciesFilter species={species} />
-        <div className="lost-results-heading"><h2>Alertas de búsqueda</h2>{board.ok && <p role="status">{pets.length} {pets.length === 1 ? 'alerta activa' : 'alertas activas'}{species ? ' con estos filtros' : ''}</p>}{species && <Link href="/perdidas">Limpiar filtros</Link>}</div>
+        <div className="lost-results-toolbar">
+          <div className="lost-results-heading"><h2>Alertas de búsqueda</h2>{board.ok && <p role="status">{pets.length} {pets.length === 1 ? 'alerta activa' : 'alertas activas'}{species ? ' con este filtro' : ''}</p>}</div>
+          <LostSpeciesFilter species={species} />
+        </div>
         {!board.ok ? <p className="lost-board__error" role="alert">No pudimos cargar las alertas de búsqueda. Intenta de nuevo más tarde.</p> : petsWithUrls.length ? <div className="lost-pet-list">{petsWithUrls.map((pet) => <LostPetCard key={pet.public_code} pet={pet} ownedReport={ownedReports.get(pet.public_code)} />)}</div> : <EmptyState title={species ? 'No encontramos alertas con esos filtros' : 'No hay búsquedas activas por ahora'} description={species ? 'Prueba otra especie o consulta todas las alertas.' : 'Aquí aparecen las mascotas con una alerta de pérdida activa. Cuando vuelven a casa, dejan el tablón.'} action={species && <Link href="/perdidas" className="button button--outline">Ver todas las alertas</Link>} />}
         <p className="lost-board__privacy">Las fichas muestran solo datos de rescate y los detalles que el tutor decidió publicar.</p>
       </PageContent>

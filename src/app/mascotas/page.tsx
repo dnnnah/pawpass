@@ -1,9 +1,7 @@
 import '@/features/pets/pets-dashboard.css';
-import { PageFrame, PageContent, PageHeading } from '@/components/ui/page-layout';
-import { PetNote, PetTrail } from '@/features/brand/pet-note';
+import { EmptyState, PageFrame, PageContent, PageHeading, SectionHeading } from '@/components/ui/page-layout';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { BrandMark } from '@/features/auth/brand-mark';
 import { AppHeader } from '@/features/navigation/app-header';
 import { PetCreateControl } from '@/features/pets/quick-pet-form';
 import { PetCard } from '@/features/pets/pet-card';
@@ -18,7 +16,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function PetsPage() {
   const supabase = await createClient();
-  if (!supabase) return <SetupRequired />;
+  if (!supabase) redirect('/acceso');
   const { data } = await supabase.auth.getClaims();
   const identity = getIdentityFromClaims(data?.claims);
   if (!identity) redirect('/acceso');
@@ -42,22 +40,16 @@ export default async function PetsPage() {
     <PageFrame className="account-shell">
       <AppHeader active="pets" />
       <PageContent className="pets-dashboard">
-        <PageHeading headingId="pets-heading" title="Mis mascotas" description={<>{profile?.first_name && <>Hola, <strong>{profile.first_name}</strong>. </>}Sus fichas, contactos y cuidados, siempre a la mano.</>} aside={<span className="section-count">{(pets || []).length} {(pets || []).length === 1 ? 'mascota' : 'mascotas'}</span>} />
-        <PetTrail />
+        <PageHeading headingId="pets-heading" title="Mis mascotas" description={<>{profile?.first_name && <>Hola, <strong>{profile.first_name}</strong>. </>}Aquí puedes ver sus fichas QR y administrar sus cuidados.</>} aside={<span className="section-count">{(pets || []).length} {(pets || []).length === 1 ? 'mascota' : 'mascotas'}</span>} />
         <section className="pets-section" aria-labelledby="pets-heading">
-          {!profileComplete && <div className="profile-needed"><strong>Completa tus contactos para activar una ficha QR.</strong><p>Guarda tu nombre y teléfono de rescate antes de registrar una mascota.</p><Link href="/cuenta">Ir a Mi cuenta</Link></div>}
-          {(pets || []).length > 0 && <div className="pet-list">{(pets || []).map((pet) => {
+          {!profileComplete && <EmptyState title="Completa tus contactos de rescate" description="Guarda tu nombre y teléfono para poder registrar una mascota y crear su ficha QR." action={<Link className="button button--primary" href="/cuenta">Configurar contactos</Link>} />}
+          {profileComplete && <PetCreateControl phone={profile!.rescue_phone!} whatsapp={profile!.whatsapp_phone!} hasPets={Boolean(pets?.length)} />}
+          {(pets || []).length > 0 && <div className="pets-collection"><SectionHeading title="Tus fichas" /><div className="pet-list">{(pets || []).map((pet) => {
             const code = codeByPet.get(pet.id);
             return code ? <PetCard key={pet.id} pet={pet} code={code} report={reportByPet.get(pet.id)} photoUrl={photoUrlByPet.get(pet.id)} /> : null;
-          })}</div>}
-          {profileComplete ? <PetCreateControl phone={profile!.rescue_phone!} whatsapp={profile!.whatsapp_phone!} hasPets={Boolean((pets || []).length)} /> : (pets || []).length === 0 ? <p className="empty-pets">Cuando completes tus contactos, podrás crear una ficha de rescate.</p> : null}
+          })}</div></div>}
         </section>
-        <PetNote /><p className="account-footer">Las alertas de cuidado se editan desde la ficha privada de cada mascota. Solo aparecen en el QR cuando las autorizas.</p>
       </PageContent>
     </PageFrame>
   );
-}
-
-function SetupRequired() {
-  return <main className="setup-page"><BrandMark /><h1>Conecta Supabase para continuar</h1><p>Copia <code>.env.example</code> como <code>.env.local</code>, agrega la URL y la clave pública y aplica las migraciones.</p></main>;
 }
