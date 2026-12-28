@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/',
     scope: '/',
     display: 'standalone',
-    background_color: '#f5f9fb',
-    theme_color: '#176986',
+    background_color: '#fffaf5',
+    theme_color: '#b44413',
     icons: [
       { src: '/pawpass-pwa-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
       { src: '/pawpass-pwa-icon-48.png', sizes: '48x48', type: 'image/png', purpose: 'any' },

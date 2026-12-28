@@ -58,7 +58,7 @@ export function PetDetailsForm({
     <form action={action} className="form-stack pet-details-form">
       <input type="hidden" name="petId" value={petId} />
       <input type="hidden" name="approximateDeclaredAt" value={details.approximate_age_declared_at || ''} />
-      <fieldset className="editor-group"><legend>Aspecto e identidad</legend><p className="form-description">Completa lo que conozcas. Puedes dejar los datos opcionales para después.</p>
+      <fieldset className="form-group"><legend>Aspecto e identidad</legend><p className="form-description">Completa lo que conozcas. Puedes dejar los datos opcionales para después.</p>
       <FormGrid columns={2}>
         <label className="field"><span>Raza</span>
           <select name="breed" value={selectedBreed} onChange={(event) => setSelectedBreed(event.target.value)}>
@@ -86,7 +86,7 @@ export function PetDetailsForm({
         {ageMode === 'date' && <label className="field"><span>Fecha de nacimiento</span><input type="date" name="birthDate" defaultValue={details.birth_date || ''} max={new Date().toISOString().slice(0, 10)} /></label>}
         {ageMode === 'approx' && <FormGrid columns={2}><label className="field"><span>Años</span><input type="number" name="approximateYears" min="0" max="40" defaultValue={details.approximate_age_years ?? ''} /></label><label className="field"><span>Meses</span><input type="number" name="approximateMonths" min="0" max="11" defaultValue={details.approximate_age_months ?? ''} /></label></FormGrid>}
       </fieldset>
-      <fieldset className="editor-group"><legend>Datos privados de cuidado</legend><p className="form-description">El microchip, la clave RUAC y estos datos de salud no aparecen en la ficha QR.</p>
+      <fieldset className="form-group"><legend>Datos privados de cuidado</legend><p className="form-description">El microchip, la clave RUAC y estos datos de salud no aparecen en la ficha QR.</p>
       <FormGrid columns={2}>
         <label className="field"><span>Peso en kg <em>opcional</em></span><input type="number" name="weightKg" min="0.1" max="300" step="0.1" defaultValue={details.weight_kg ?? ''} placeholder="Ej. 12.5" /></label>
         <label className="field"><span>Microchip <em>opcional</em></span><input name="microchip" defaultValue={details.microchip || ''} maxLength={80} autoComplete="off" /></label>

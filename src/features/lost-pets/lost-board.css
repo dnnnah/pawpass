@@ -70,3 +70,28 @@
 @media (max-width: 620px) {
   .lost-encouragement { grid-template-columns: 1fr; gap: .8rem; margin-bottom: 1.5rem; }
 }
+
+.lost-board__heading-icon {
+  display: grid;
+  width: clamp(3rem, 7vw, 5.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-card);
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+}
+
+.lost-board__heading-icon svg { color: inherit; width: 42%; height: auto; }
+.lost-results-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--paper); padding: var(--panel-padding); }
+.lost-results-toolbar .lost-results-heading { display: grid; gap: .3rem; margin: 0; }
+.lost-results-toolbar .lost-filters { position: relative; display: block; min-width: min(200px, 100%); margin: 0; padding: 0; border: 0; }
+.lost-results-toolbar .filter-feedback { position: absolute; inset-block-start: 100%; inset-inline-end: 0; padding: 0; background: var(--paper); }
+.lost-pet-card:nth-child(n) { border-color: var(--line); }
+.lost-pet-card:nth-child(n) .lost-pet-card__body { background: var(--paper); }
+.lost-pet-card__photo { background: var(--surface); color: var(--brand-deep); }
+.lost-pet-card__location { background: var(--surface); }
+
+@media (max-width: 620px) {
+  .lost-board__heading-icon { display: none; }
+  .lost-results-toolbar { align-items: stretch; flex-direction: column; }
+}

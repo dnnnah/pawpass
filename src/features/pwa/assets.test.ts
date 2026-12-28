@@ -19,7 +19,7 @@ describe('PawPass install assets', () => {
 
     expect(anyIcon).toMatchObject({ src: '/pawpass-pwa-icon-512.png', sizes: '512x512', type: 'image/png' });
     expect(maskableIcon).toMatchObject({ src: '/pawpass-pwa-icon-maskable-512.png', sizes: '512x512', type: 'image/png' });
-    expect(appManifest).toMatchObject({ display: 'standalone', theme_color: '#176986', start_url: '/' });
+    expect(appManifest).toMatchObject({ display: 'standalone', theme_color: '#b44413', start_url: '/' });
 
     const requiredImages = [
       ['pawpass-pwa-icon-32.png', 32],
@@ -34,6 +34,9 @@ describe('PawPass install assets', () => {
       const metadata = await sharp(await readFile(publicPath(file))).metadata();
       expect([metadata.width, metadata.height], file).toEqual([size, size]);
     }
+
+    const appleIcon = await readFile(path.join(process.cwd(), 'src/app/apple-icon.png'));
+    expect(appleIcon.equals(await readFile(publicPath('pawpass-pwa-icon-180.png')))).toBe(true);
   });
 
   it('falls back to the offline screen without caching private navigation or auth responses', async () => {
@@ -57,7 +60,7 @@ describe('PawPass install assets', () => {
     const cacheStorage = {
       async open() { return cache; },
       async match(request: Request | string) { return cache.match(request); },
-      async keys() { return ['pawpass-shell-v2', 'pawpass-static-v2', 'unrelated-cache']; },
+      async keys() { return ['pawpass-shell-v3', 'pawpass-static-v3', 'unrelated-cache']; },
       async delete(key: string) { deleted.push(key); return true; },
     };
     const origin = 'https://pawpass.example';
@@ -101,6 +104,6 @@ describe('PawPass install assets', () => {
 
     expect(await navigationResponse?.text()).toBe('offline');
     expect(writes).toEqual([`${origin}/pawpass-pwa-icon-maskable-512.png`]);
-    expect(deleted).toEqual(['pawpass-shell-v2', 'pawpass-static-v2']);
+    expect(deleted).toEqual(['pawpass-shell-v3', 'pawpass-static-v3']);
   });
 });

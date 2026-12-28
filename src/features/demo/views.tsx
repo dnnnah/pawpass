@@ -7,16 +7,15 @@ import { getSiteUrl } from '@/lib/supabase/env';
 import { getDemoQrPath, type DemoHealthEntry, type DemoPet } from './domain';
 import styles from './demo.module.css';
 
-export function DemoLandingPage(_props: { pets: DemoPet[] }) {
+export function DemoLandingPage({ pets }: { pets: DemoPet[] }) {
   return (
     <PageFrame className={styles.shell}>
       <AppHeader active="demo" signedIn={false} />
       <PageContent className={styles.page}>
+        <PageHeading className={styles.demoHeading} title="Explora PawPass" description="Abre una ficha para ver cómo funcionan el QR de rescate, el carnet y una alerta de búsqueda." />
         <DemoNotice />
-        <PageHeading title="Una muestra de PawPass" description="Explora fichas de mascotas, cuidados y un carnet privado de ejemplo. Todo el contenido de esta página está preparado para demostración." />
-        <div className={styles.intro}><p>Las fotografías se usan con autorización. Los nombres, perfiles y datos de salud que las acompañan son ficticios. Esta muestra no crea cuentas ni modifica registros.</p></div>
         <section aria-label="Mascotas de ejemplo" className={styles.petGrid}>
-          {_props.pets.map((pet) => <DemoPetCard key={pet.slug} pet={pet} />)}
+          {pets.map((pet) => <DemoPetCard key={pet.slug} pet={pet} />)}
         </section>
       </PageContent>
     </PageFrame>

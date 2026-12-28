@@ -1,14 +1,17 @@
 :root {
   color-scheme: light;
-  --ink: #173b4b;
-  --ink-soft: #506b77;
-  --blue: #176986;
-  --blue-deep: #12536b;
-  --blue-light: #e2f0f4;
+  --ink: #30231d;
+  --ink-soft: #635147;
+  --brand: #b44413;
+  --blue: var(--brand);
+  --brand-deep: #87320f;
+  --blue-deep: var(--brand-deep);
+  --brand-soft: #ffe2cf;
+  --blue-light: var(--brand-soft);
   --paper: #fff;
-  --mineral: #ffffff;
-  --line: #c8d9de;
-  --focus: #176986;
+  --mineral: #fbf8f2;
+  --line: #e2d8cd;
+  --focus: var(--brand);
   --danger: #b6323c;
   --radius: 16px;
   --danger-soft: #fcebed;
@@ -17,6 +20,7 @@
   --accent-violet: #6651a3;
   --accent-cyan: #087c9f;
   --accent-cobalt: #3154aa;
+  --font-display: Georgia, "Times New Roman", serif;
   --font-body: "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --text-body: 1rem;
   --text-small: .85rem;
@@ -33,14 +37,23 @@
   --radius-field: 9px;
   --radius-action: 12px;
   --radius-card: 16px;
+  --radius-hero: 28px;
+  --page-width: min(73rem, calc(100% - 2rem));
+  --header-height: 72px;
+  --panel-padding: clamp(1rem, 3vw, 1.75rem);
+  --field-border: #a98d7e;
   --radius-rescue: 20px;
   --radius-pill: 999px;
   --action-height: 48px;
-  --action-border: #527483;
-  --action-hover: #f0f6f8;
+  --action-secondary: #174e70;
+  --action-border: #52768b;
+  --action-hover: #eaf4fa;
   --danger-deep: #962a32;
   --danger-ink: #842932;
-  --surface: #f5fafc;
+  --surface: #fcf2e7;
+  --care-ink: #345741;
+  --care-soft: #e8f0e6;
+  --care-line: #a9bca8;
   --motion-fast: 120ms;
   --status-info-ink: #574080;
   --status-info-surface: #efebf7;
@@ -51,13 +64,15 @@
   --status-critical-ink: #8d2630;
   --status-critical-surface: #fcebed;
   --status-critical-line: #d9a6ac;
-  --status-current-ink: #12536b;
-  --status-current-surface: #edf5f8;
-  --status-current-line: #9bbdc9;
+  --status-current-ink: var(--care-ink);
+  --status-current-surface: var(--care-soft);
+  --status-current-line: var(--care-line);
   --status-unknown-ink: #476274;
   --status-unknown-surface: #f3f6f8;
   --status-unknown-line: #bdcdd5;
 }
+
+@media (max-width: 720px) { :root { --header-height: 64px; } }
 
 /* Tailwind v4 utilities share the same semantic palette and typography. */
 @theme inline {
